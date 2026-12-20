@@ -1,7 +1,7 @@
 namespace collab_milestones;
 
 import std;
-import .internal.core;
+import .internal.collab_milestones_core;
 
 struct Milestone {
     version: i64 = 1,
@@ -26,7 +26,7 @@ fn update_milestone(m: Milestone&, done: i64, total: i64, base_ver: i64) -> Mile
     if base_ver != m.version {
         return MilestoneUpdate { ok: false, rc: 1, progress_pct: (m.done * 100) / m.total, version: m.version };
     }
-    if !core::valid_counts(done, total) {
+    if !collab_milestones_core::valid_counts(done, total) {
         return MilestoneUpdate { ok: false, rc: 2, progress_pct: (m.done * 100) / m.total, version: m.version };
     }
     m.done = done;

@@ -1,4 +1,4 @@
-namespace core;
+namespace collab_milestones_core;
 
 import std;
 
