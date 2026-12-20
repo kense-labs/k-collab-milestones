@@ -9,5 +9,10 @@ fn main() {
     let bad = collab_milestones::update_milestone(m, 12, 10, 2);
     assert(!bad.ok && bad.rc == 2 && m.done == 5);
     assert(collab_milestones::milestones_diagnostic(bad.rc) == "invalid_milestone_item_counts");
+
+    let b1 = collab_milestones::update_milestone(m, 6, 10, 1);
+    assert(!b1.ok && b1.rc == 1);
+    assert(collab_milestones::milestones_diagnostic(0) == "ok");
+    assert(collab_milestones::milestones_diagnostic(1) == "stale_milestone_version");
     print("E2E OK");
 }
