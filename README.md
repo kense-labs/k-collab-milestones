@@ -1,6 +1,6 @@
 # k-collab-milestones
 
-K1916 · 里程碑管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1916 · 里程碑管理 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 项目里程碑进度版本化更新器，校验完成项不超过总项数、计算完成百分比并拦截过期版本并发覆盖。
 
@@ -11,7 +11,7 @@ K1916 · 里程碑管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import collab_milestones;`：
 
 ```sh
-k add kense-labs/k-collab-milestones --version "^0.1.0"
+k add kense-labs/k-collab-milestones --version "^0.1.1"
 k lock
 k audit
 ```
