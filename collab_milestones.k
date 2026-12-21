@@ -16,13 +16,13 @@ struct MilestoneUpdate {
     version:      i64  = 0,
 }
 
-fn milestones_diagnostic(rc: i64) -> const u8[:] {
+inline fn milestones_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "stale_milestone_version"; }
     return "invalid_milestone_item_counts";
 }
 
-fn update_milestone(m: Milestone&, done: i64, total: i64, base_ver: i64) -> MilestoneUpdate {
+inline fn update_milestone(m: Milestone&, done: i64, total: i64, base_ver: i64) -> MilestoneUpdate {
     if base_ver != m.version {
         return MilestoneUpdate { ok: false, rc: 1, progress_pct: (m.done * 100) / m.total, version: m.version };
     }
